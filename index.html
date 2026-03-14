@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pistas sobre tu futuro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&family=DM+Mono:wght@500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#04040f;min-height:100vh;font-family:'DM Sans',sans-serif;color:#fff;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;background:#04040f;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.o1{width:600px;height:600px;background:radial-gradient(circle,#7c3aed 0%,transparent 70%);top:-180px;left:-180px;opacity:.4;animation:d1 16s ease-in-out infinite alternate}
+.o2{width:500px;height:500px;background:radial-gradient(circle,#0369a1 0%,transparent 70%);bottom:-150px;right:-150px;opacity:.35;animation:d2 19s ease-in-out infinite alternate}
+.o3{width:350px;height:350px;background:radial-gradient(circle,#0891b2 0%,transparent 70%);top:45%;left:55%;opacity:.25;animation:d3 13s ease-in-out infinite alternate}
+.o4{width:250px;height:250px;background:radial-gradient(circle,#6d28d9 0%,transparent 70%);top:25%;right:10%;opacity:.2;animation:d1 21s ease-in-out infinite alternate-reverse}
+@keyframes d1{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.2)}}
+@keyframes d2{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,-60px) scale(1.25)}}
+@keyframes d3{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-42%,-60%) scale(1.35)}}
+.scan{position:fixed;inset:0;z-index:1;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 4px);pointer-events:none}
+.ptrack{position:fixed;top:0;left:0;right:0;height:2px;z-index:99;background:rgba(255,255,255,.06)}
+.pfill{height:100%;background:linear-gradient(90deg,#7c3aed,#22d3ee);transition:width .6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 16px rgba(34,211,238,.6)}
+.app{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;align-items:center;justify-content:center;padding:36px 16px;min-height:100vh}
+.card{width:100%;max-width:580px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:36px 32px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.fadein{animation:fu .36s cubic-bezier(.22,1,.36,1) both}
+.fadein.bk{animation:fd .36s cubic-bezier(.22,1,.36,1) both}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fd{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+.sbadge{display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:30px;margin-bottom:12px}
+.s1{background:rgba(6,182,212,.12);color:#22d3ee;border:1px solid rgba(6,182,212,.3)}
+.s2{background:rgba(139,92,246,.12);color:#a78bfa;border:1px solid rgba(139,92,246,.3)}
+.s3{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.3)}
+.s4{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.s5{background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
+.s6{background:rgba(236,72,153,.12);color:#f472b6;border:1px solid rgba(236,72,153,.3)}
+.s7{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.3)}
+.qnum{font-family:'DM Mono',monospace;font-size:11px;color:rgba(255,255,255,.22);margin-bottom:10px;letter-spacing:.04em}
+.qtxt{font-family:'Syne',sans-serif;font-size:clamp(20px,4.2vw,27px);font-weight:700;line-height:1.25;color:#fff;margin-bottom:14px}
+.qhint{font-size:13px;line-height:1.65;color:rgba(255,255,255,.38);margin-bottom:20px;border-left:2px solid rgba(255,255,255,.1);padding-left:12px;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.optsm{columns:2;gap:8px;margin-bottom:26px}
+.optsm .opt{display:inline-flex;width:100%;margin-bottom:8px;break-inside:avoid}
+.opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:13px 15px;cursor:pointer;transition:all .14s;display:flex;align-items:center;gap:11px;font-size:14px;color:rgba(255,255,255,.55);text-align:left;width:100%}
+.opt:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.9);transform:translateX(4px)}
+.opt.sel{background:rgba(124,58,237,.18);border-color:rgba(124,58,237,.65);color:#fff;box-shadow:0 0 22px rgba(124,58,237,.18),inset 0 0 0 1px rgba(167,139,250,.15)}
+.om{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .14s}
+.opt.sel .om{background:#7c3aed;border-color:#7c3aed;box-shadow:0 0 12px rgba(124,58,237,.55)}
+.omd{width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;transform:scale(0);transition:all .14s}
+.opt.sel .omd{opacity:1;transform:scale(1)}
+.osq{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;transition:all .14s}
+.opt.sel .osq{background:#7c3aed;border-color:#7c3aed;box-shadow:0 0 12px rgba(124,58,237,.55)}
+textarea,input[type=text],input[type=email],input[type=number]{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;padding:14px 16px;font-size:15px;font-family:'DM Sans',sans-serif;width:100%;outline:none;transition:border-color .15s,box-shadow .15s;resize:none}
+textarea:focus,input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+textarea::placeholder,input::placeholder{color:rgba(255,255,255,.18)}
+.phrase-row{margin-bottom:14px}
+.phrase-label{font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:6px;display:block;font-weight:500;line-height:1.4}
+.phrase-input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;padding:11px 14px;font-size:14px;font-family:'DM Sans',sans-serif;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+.phrase-input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.phrase-input::placeholder{color:rgba(255,255,255,.16)}
+.phrase-input.filled{border-color:rgba(124,58,237,.4)}
+.navrow{display:flex;gap:10px;align-items:center;margin-top:8px}
+.btnb{background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:rgba(255,255,255,.3);padding:12px 18px;font-size:14px;cursor:pointer;transition:all .14s;font-family:'DM Sans',sans-serif}
+.btnb:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.7)}
+.btnn{flex:1;background:linear-gradient(135deg,#7c3aed,#0ea5e9);border:none;border-radius:10px;color:#fff;padding:14px 24px;font-size:15px;font-weight:500;cursor:pointer;transition:opacity .15s,transform .1s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 24px rgba(124,58,237,.3)}
+.btnn:hover:not(:disabled){opacity:.88}
+.btnn:active:not(:disabled){transform:scale(.98)}
+.btnn:disabled{opacity:.22;cursor:not-allowed}
+.badge{font-family:'DM Mono',monospace;font-size:11px;background:rgba(124,58,237,.2);color:#a78bfa;padding:2px 8px;border-radius:20px;margin-left:8px;border:1px solid rgba(124,58,237,.3)}
+.wtitle{font-family:'Syne',sans-serif;font-size:clamp(30px,6vw,52px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
+.wtitle em{background:linear-gradient(135deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.wsub{font-size:15px;color:rgba(255,255,255,.4);line-height:1.8;margin-bottom:32px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.span2{grid-column:span 2}
+.flabel{font-family:'DM Mono',monospace;font-size:10.5px;color:rgba(255,255,255,.28);margin-bottom:6px;display:block;letter-spacing:.06em;text-transform:uppercase}
+.legtitle{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:16px}
+.legbox{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px;margin-bottom:20px;font-size:13.5px;color:rgba(255,255,255,.38);line-height:1.75}
+.lp{margin-bottom:9px}.lp:last-child{margin-bottom:0}
+.cbrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;cursor:pointer}
+.cbbox{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cbbox.on{background:#7c3aed;border-color:#7c3aed;box-shadow:0 0 12px rgba(124,58,237,.45)}
+.cbtick{font-size:11px;color:#fff;opacity:0;transition:opacity .15s}
+.cbbox.on .cbtick{opacity:1}
+.cblbl{font-size:13.5px;color:rgba(255,255,255,.45);line-height:1.6}
+.spin{width:42px;height:42px;border:2px solid rgba(255,255,255,.07);border-top-color:#7c3aed;border-right-color:#22d3ee;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dico{font-size:52px;margin-bottom:20px;animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.dtitle{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:#fff;margin-bottom:12px}
+.dbody{font-size:15px;color:rgba(255,255,255,.42);line-height:1.85;margin-bottom:24px}
+.ddisc{font-size:11px;color:rgba(255,255,255,.14);line-height:1.65;max-width:380px;margin:24px auto 0}
+.eline{height:1px;background:rgba(255,255,255,.06);margin-bottom:20px}
+.phrases-wrap{margin-bottom:24px}
+@media(max-width:480px){.card{padding:24px 18px;border-radius:18px}.fgrid{grid-template-columns:1fr}.span2{grid-column:span 1}.optsm{columns:1}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="orb o4"></div></div>
+<div class="scan"></div>
+<div class="ptrack"><div class="pfill" id="pbar" style="width:0%"></div></div>
+<div class="app"><div id="root"></div></div>
+
+<script>
+// ── CONFIGURACIÓN ─────────────────────────────────────────
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqf-GJ_wgAbWOqEhczpjCkks3XW5aqvagzeyqTBf8EM_GE11F3kmpK8jSlTtqu2g4sGg/exec";
+// ─────────────────────────────────────────────────────────
+
+const SC = {1:'s1',2:'s2',3:'s3',4:'s4',5:'s5',6:'s6',7:'s7'};
+const SD = {1:'◈',2:'◉',3:'◆',4:'◇',5:'◎',6:'◐',7:'★'};
+
+const Q = [
+  {id:'q1',sec:'Empezamos',sn:1,txt:'¿Cómo estás ahora mismo con el tema del futuro?',type:'single',req:true,opts:[{id:'a',l:'Lo tengo bastante claro'},{id:'b',l:'Tengo alguna idea, pero muchas dudas'},{id:'c',l:'Voy cambiando bastante'},{id:'d',l:'No tengo ni idea y me raya un poco'},{id:'e',l:'Prefiero no pensarlo mucho'}]},
+  {id:'q2',sec:'Empezamos',sn:1,txt:'Si tuvieras que elegir un plan para los próximos años hoy mismo, ¿qué te saldría más natural?',hint:'Elige hasta 2',type:'multi',max:2,req:true,opts:[{id:'a',l:'Estudiar una carrera'},{id:'b',l:'Hacer una FP'},{id:'c',l:'Aprender algo práctico y empezar antes'},{id:'d',l:'Mezclar varias cosas'},{id:'e',l:'Trabajar en algo creativo'},{id:'f',l:'Montar algo mío'},{id:'g',l:'Todavía no lo sé'}]},
+  {id:'q3',sec:'Empezamos',sn:1,txt:'Completa esta frase:',hint:'"Lo que más me gustaría evitar en mi futuro es…"',type:'text',req:true,ph:'Escribe sin filtros...'},
+  {id:'q4',sec:'Qué te tira de verdad',sn:2,txt:'¿Qué cosas te enganchan de verdad?',hint:'Elige hasta 4',type:'multi',max:4,req:true,opts:[{id:'a',l:'Crear cosas'},{id:'b',l:'Entender cómo funcionan'},{id:'c',l:'Ayudar a otros'},{id:'d',l:'Organizar'},{id:'e',l:'Convencer o vender'},{id:'f',l:'Investigar'},{id:'g',l:'Diseñar'},{id:'h',l:'Arreglar o montar'},{id:'i',l:'Explicar'},{id:'j',l:'Trabajar con tecnología'},{id:'k',l:'Trabajar con personas'},{id:'l',l:'Imaginar ideas nuevas'},{id:'m',l:'Resolver problemas'},{id:'n',l:'Cuidar'},{id:'o',l:'Hacer cosas con las manos'}]},
+  {id:'q5',sec:'Qué te tira de verdad',sn:2,txt:'¿Sobre qué temas podrías pasarte bastante rato sin aburrirte?',type:'text',req:true,ph:'Temas, áreas, cosas... lo que sea'},
+  {id:'q6',sec:'Qué te tira de verdad',sn:2,txt:'Elige la frase que más se parece a ti:',type:'single',req:true,opts:[{id:'a',l:'Me gusta hacer'},{id:'b',l:'Me gusta pensar'},{id:'c',l:'Me gusta hablar con gente'},{id:'d',l:'Me gusta crear'},{id:'e',l:'Me gusta resolver'},{id:'f',l:'Me gusta mezclar varias'}]},
+  {id:'q7',sec:'Qué te tira de verdad',sn:2,txt:'Completa al menos 2 de estas frases:',type:'phrases',minFill:2,req:true,phrases:[{id:'p1',label:'Se me da bien…',ph:'escribe aquí...'},{id:'p2',label:'Me cuesta bastante…',ph:'escribe aquí...'},{id:'p3',label:'La gente no suele imaginar de mí que…',ph:'escribe aquí...'},{id:'p4',label:'Cuando algo me interesa de verdad, yo…',ph:'escribe aquí...'}]},
+  {id:'qa',sec:'Qué te tira de verdad',sn:2,txt:'¿En qué tipo de asignaturas o áreas te desenvuelves mejor?',hint:'No qué te gusta más — en qué rindes mejor. A veces no coincide. Elige hasta 3.',type:'multi',max:3,req:true,opts:[{id:'a',l:'Letras, escritura, comunicación'},{id:'b',l:'Ciencias (mates, física, química)'},{id:'c',l:'Biología, salud, naturaleza'},{id:'d',l:'Tecnología, informática, programación'},{id:'e',l:'Arte, diseño, música'},{id:'f',l:'Historia, filosofía, ciencias sociales'},{id:'g',l:'Idiomas'},{id:'h',l:'Deporte, educación física'},{id:'i',l:'Ninguna destaca especialmente'},{id:'j',l:'No lo tengo claro'}]},
+  {id:'qb',sec:'Cómo funcionas',sn:3,txt:'¿Hay algo fuera del cole que diga algo de ti?',hint:'Trabajo puntual, proyecto, algo creado, deporte serio, voluntariado... Si no hay nada, déjalo en blanco.',type:'text',req:false,ph:'Cuéntame... (opcional)'},
+  {id:'q8',sec:'Cómo funcionas',sn:3,txt:'Elige las 3 frases que más van contigo:',hint:'Elige exactamente 3',type:'multi',max:3,req:true,opts:[{id:'a',l:'Necesito variedad'},{id:'b',l:'Necesito estabilidad'},{id:'c',l:'Me agobia la presión'},{id:'d',l:'Funciono bien con objetivos claros'},{id:'e',l:'Me gusta ir a mi manera'},{id:'f',l:'Aprendo rápido si me interesa'},{id:'g',l:'Me cuesta arrancar'},{id:'h',l:'Soy constante'},{id:'i',l:'Improviso bastante'},{id:'j',l:'Prefiero tenerlo controlado'},{id:'k',l:'Me canso si no le veo sentido'},{id:'l',l:'Aguanto bien procesos largos'}]},
+  {id:'q9',sec:'Cómo funcionas',sn:3,txt:'Cuando algo se pone difícil, tú sueles…',type:'single',req:true,opts:[{id:'a',l:'Insistir'},{id:'b',l:'Insistir solo si me interesa mucho'},{id:'c',l:'Bloquearme'},{id:'d',l:'Dejarlo para más tarde'},{id:'e',l:'Cambiar de idea'},{id:'f',l:'Depende del tipo de cosa'}]},
+  {id:'q10',sec:'Cómo funcionas',sn:3,txt:'¿Qué te pega más?',type:'single',req:true,opts:[{id:'a',l:'Algo práctico'},{id:'b',l:'Algo más mental'},{id:'c',l:'Algo con personas'},{id:'d',l:'Algo técnico'},{id:'e',l:'Algo creativo'},{id:'f',l:'Mezcla de varias'}]},
+  {id:'q11',sec:'Choque con la realidad',sn:4,txt:'¿Cuáles de estas cosas te echarían para atrás en un trabajo?',hint:'Elige hasta 4',type:'multi',max:4,req:true,opts:[{id:'a',l:'Estudiar muchos años'},{id:'b',l:'Rutina total'},{id:'c',l:'Presión constante'},{id:'d',l:'Estar sentado/a todo el día'},{id:'e',l:'Tratar con gente todo el rato'},{id:'f',l:'Depender mucho de otros'},{id:'g',l:'Trabajar solo/a siempre'},{id:'h',l:'Incertidumbre'},{id:'i',l:'Horarios muy duros'},{id:'j',l:'Usar mucha tecnología'},{id:'k',l:'Poca estabilidad'},{id:'l',l:'Poca libertad'}]},
+  {id:'q12',sec:'Choque con la realidad',sn:4,txt:'¿Qué te parece más importante de verdad para tu futuro?',hint:'Elige 2',type:'multi',max:2,req:true,opts:[{id:'a',l:'Estabilidad'},{id:'b',l:'Dinero'},{id:'c',l:'Libertad'},{id:'d',l:'Hacer algo que me guste'},{id:'e',l:'Ayudar'},{id:'f',l:'Crear'},{id:'g',l:'Prestigio'},{id:'h',l:'Tiempo para vivir'},{id:'i',l:'Aprender mucho'},{id:'j',l:'Tener seguridad'}]},
+  {id:'q13a',sec:'Choque con la realidad',sn:4,txt:'¿Con cuál de estas te identificas más?',type:'single',req:true,opts:[{id:'a',l:'Prefiero algo seguro aunque no me apasione'},{id:'b',l:'Prefiero algo que me motive aunque sea más incierto'},{id:'c',l:'Depende — y justo eso es lo que no tengo claro'}]},
+  {id:'q13b',sec:'Choque con la realidad',sn:4,txt:'¿Por qué has elegido esa opción?',type:'text',req:true,ph:'Explícate un poco...'},
+  {id:'qe',sec:'Choque con la realidad',sn:4,txt:'¿Cómo te imaginas viviendo dentro de 10 o 15 años?',hint:'Elige hasta 2',type:'multi',max:2,req:true,opts:[{id:'a',l:'En mi ciudad o cerca de donde crecí'},{id:'b',l:'En otra ciudad de España'},{id:'c',l:'En otro país'},{id:'d',l:'Me da igual el sitio'},{id:'e',l:'Quiero libertad para moverme'},{id:'f',l:'No lo tengo ni pensado'}]},
+  {id:'qc',sec:'Futuro, cambio e IA',sn:5,txt:'¿Usas ya alguna herramienta de inteligencia artificial?',hint:'ChatGPT, Copilot, generadores de imágenes...',type:'single',req:true,opts:[{id:'a',l:'Sí, bastante — parte de mi día a día'},{id:'b',l:'Sí, alguna vez, sin profundidad'},{id:'c',l:'Lo he probado pero no me enganchó'},{id:'d',l:'No, pero me da curiosidad'},{id:'e',l:'No, y no me interesa mucho'}]},
+  {id:'q14',sec:'Futuro, cambio e IA',sn:5,txt:'Cuando piensas en un mundo que cambia muy rápido, te ves más…',type:'single',req:true,opts:[{id:'a',l:'Con ganas de aprender cosas nuevas'},{id:'b',l:'Bien, si me acompasan un poco'},{id:'c',l:'Agobiado/a'},{id:'d',l:'Curioso/a pero con dudas'},{id:'e',l:'Bastante indiferente'}]},
+  {id:'q15a',sec:'Futuro, cambio e IA',sn:5,txt:'¿Qué sensación te da la inteligencia artificial?',type:'single',req:true,opts:[{id:'a',l:'Curiosidad'},{id:'b',l:'Interés'},{id:'c',l:'Motivación'},{id:'d',l:'Miedo'},{id:'e',l:'Rechazo'},{id:'f',l:'Dudas'},{id:'g',l:'Me da bastante igual'}]},
+  {id:'q15b',sec:'Futuro, cambio e IA',sn:5,txt:'Completa esta frase:',hint:'"Creo que la IA en el trabajo…"',type:'text',req:true,ph:'Lo que se te ocurra...'},
+  {id:'qd',sec:'Futuro, cambio e IA',sn:5,txt:'¿Cuáles de estos sectores te llaman la atención?',hint:'Una reacción instintiva es suficiente. Elige hasta 3.',type:'multi',max:3,req:true,opts:[{id:'a',l:'Salud y biotecnología'},{id:'b',l:'IA y datos'},{id:'c',l:'Energía limpia y medioambiente'},{id:'d',l:'Ciudades y construcción del futuro'},{id:'e',l:'Alimentación y agricultura'},{id:'f',l:'Educación y formación'},{id:'g',l:'Entretenimiento y creación digital'},{id:'h',l:'Psicología y salud mental'},{id:'i',l:'Movilidad y transporte'},{id:'j',l:'Finanzas y economía digital'},{id:'k',l:'Seguridad y ciberseguridad'},{id:'l',l:'Ninguno me llama especialmente'}]},
+  {id:'q16',sec:'Futuro, cambio e IA',sn:5,txt:'¿Cuál de estas opciones te parece más tú?',type:'single',req:true,opts:[{id:'a',l:'Prefiero algo conocido y claro'},{id:'b',l:'Me abriría a algo nuevo si tiene sentido'},{id:'c',l:'Me atrae estar en cosas nuevas'},{id:'d',l:'Depende del sector'}]},
+  {id:'q17',sec:'Imaginar y mojarse',sn:6,txt:'Completa al menos 3 de estas frases:',type:'phrases',minFill:3,req:true,phrases:[{id:'p1',label:'Un trabajo que me daría pereza sería…',ph:'escribe aquí...'},{id:'p2',label:'Un tipo de persona que admiro es…',ph:'escribe aquí...'},{id:'p3',label:'Si me obligaran a elegir algo mañana, me acercaría a…',ph:'escribe aquí...'},{id:'p4',label:'Lo peor que podría hacer sería elegir por…',ph:'escribe aquí...'},{id:'p5',label:'Algo que me gustaría probar antes de decidir es…',ph:'escribe aquí...'},{id:'p6',label:'Hay un sector que me llama aunque no sé si es "para mí"…',ph:'escribe aquí...'}]},
+  {id:'q18',sec:'Cierre',sn:7,txt:'Ya tienes casi todo relleno. Ahora la parte que más va a contar.',hint:'Cuéntame cosas sobre ti que crees que este cuestionario no ha captado bien.\n\nCómo eres de verdad, qué te preocupa, qué contradicción tienes, qué tipo de vida te imaginas, qué miedo te da elegir mal, qué te ilusiona aunque te dé vergüenza decirlo.\n\nNo hace falta que quede bonito. Hace falta que sea verdad.',type:'text',req:true,ph:'Escribe con libertad...',lg:true}
+];
+
+let S = {phase:'welcome',qi:0,ans:{},info:{name:'',age:'',course:'',email:'',phone:''},dir:'fwd',t0:Date.now()};
+
+function buildContent(info, ans) {
+  const now = new Date(), mins = Math.round((Date.now()-S.t0)/60000), dev = /Mobi|Android/i.test(navigator.userAgent)?'Móvil':'Escritorio';
+  const L = [];
+  L.push('CUESTIONARIO VOCACIONAL');
+  L.push('════════════════════════════════════════════');
+  L.push('Fecha y hora:    '+now.toLocaleString('es-ES'));
+  L.push('Tiempo empleado: '+mins+' minutos');
+  L.push('Dispositivo:     '+dev);
+  L.push(''); L.push('DATOS DE CONTACTO'); L.push('────────────────────────────────────────────');
+  L.push('Nombre:  '+info.name); L.push('Edad:    '+info.age); L.push('Curso:   '+info.course); L.push('Email:   '+info.email);
+  if (info.phone) L.push('Telf:    '+info.phone);
+  let cs = '';
+  Q.forEach(q => {
+    if (q.sec !== cs) { L.push(''); L.push('SECCIÓN '+q.sn+': '+q.sec.toUpperCase()); L.push('────────────────────────────────────────────'); cs = q.sec; }
+    L.push(''); L.push('['+q.id.toUpperCase()+'] '+q.txt);
+    const a = ans[q.id];
+    if (q.type === 'phrases') { q.phrases.forEach(p => { const v = a&&a[p.id]?a[p.id].trim():''; L.push('  '+p.label+' '+(v||'(sin respuesta)')); }); }
+    else if (!a||(Array.isArray(a)&&!a.length)||a==='') { L.push('  → Sin respuesta'); }
+    else if (Array.isArray(a)) { a.forEach(id => { const o = q.opts?.find(x=>x.id===id); L.push('  ✓ '+(o?.l||id)); }); }
+    else { L.push('  → '+a); }
+  });
+  L.push(''); L.push('════════════════════════════════════════════'); L.push('FIN DEL CUESTIONARIO');
+  return L.join('\n');
+}
+
+async function sendToScript(info, ans) {
+  const now = new Date();
+  await fetch(APPS_SCRIPT_URL, {
+    method: 'POST', mode: 'no-cors',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({nombre:info.name, fecha:now.toLocaleDateString('es-ES').replace(/\//g,'-'), contenido:buildContent(info,ans)})
+  });
+  return true;
+}
+
+function setPbar(p) { document.getElementById('pbar').style.width = p+'%'; }
+function isOk(q,a) {
+  if (!q.req) return true;
+  if (q.type==='text') return a&&a.trim().length>2;
+  if (q.type==='single') return !!a;
+  if (q.type==='multi') return a&&a.length>0;
+  if (q.type==='phrases') { if(!a)return false; return q.phrases.filter(p=>a[p.id]&&a[p.id].trim().length>1).length>=q.minFill; }
+  return true;
+}
+function fc(q,a) { if(!a)return 0; return q.phrases.filter(p=>a[p.id]&&a[p.id].trim().length>1).length; }
+
+function render() {
+  const root = document.getElementById('root');
+  const {phase,qi,ans,info,dir} = S;
+
+  if (phase==='welcome') {
+    setPbar(0);
+    root.innerHTML=`<div class="screen fadein"><div class="card"><div class="sbadge s1">◈ Orientación vocacional</div><h1 class="wtitle">Pistas sobre<br><em>tu futuro</em></h1><p class="wsub">No es un examen ni un test de personalidad.<br>Es una manera de conocerte mejor para explorar qué tipos de futuro pueden tener sentido contigo.<br><br>No hay respuestas buenas ni malas.</p><div class="fgrid"><div><label class="flabel">Nombre *</label><input type="text" id="fn" placeholder="Tu nombre" value="${info.name}"></div><div><label class="flabel">Edad *</label><input type="number" id="fa" placeholder="Tu edad" min="12" max="25" value="${info.age}"></div><div><label class="flabel">Curso actual *</label><input type="text" id="fc" placeholder="4º ESO, 1º Bach..." value="${info.course}"></div><div><label class="flabel">Email de contacto *</label><input type="email" id="fe" placeholder="tu@email.com" value="${info.email}"></div><div class="span2"><label class="flabel">Teléfono (opcional — adulto responsable)</label><input type="text" id="fp" placeholder="Solo si prefieres que te contactemos así" value="${info.phone}"></div></div><button class="btnn" id="bw" style="width:100%">Empezar →</button></div></div>`;
+    document.getElementById('bw').onclick = () => {
+      const n=document.getElementById('fn').value.trim(),a=document.getElementById('fa').value.trim(),c=document.getElementById('fc').value.trim(),e=document.getElementById('fe').value.trim(),p=document.getElementById('fp').value.trim();
+      if(!n||!a||!c||!e){alert('Por favor completa nombre, edad, curso y email.');return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Introduce un email válido.');return;}
+      S.info={name:n,age:a,course:c,email:e,phone:p}; S.phase='legal'; render();
+    };
+  }
+
+  else if (phase==='legal') {
+    setPbar(3);
+    let c1=false,c2=false;
+    root.innerHTML=`<div class="screen fadein"><div class="card"><p class="legtitle">Antes de empezar</p><div class="legbox"><p class="lp">Guardamos tu nombre, edad, curso, email y respuestas exclusivamente para preparar tu informe. Usamos herramientas de IA en el análisis; el informe final lo elaboran profesionales.</p><p class="lp">Conservamos tus datos 6 meses y no los compartimos con nadie externo.</p></div><div class="cbrow" id="cr1"><div class="cbbox" id="cb1"><span class="cbtick">✓</span></div><span class="cblbl">Acepto el uso de mis datos para este fin.</span></div><div class="cbrow" id="cr2"><div class="cbbox" id="cb2"><span class="cbtick">✓</span></div><span class="cblbl">Soy mayor de 14 años, o un adulto ha leído y acepta estas condiciones en mi nombre.</span></div><div class="navrow" style="margin-top:20px"><button class="btnb" id="blb">← Volver</button><button class="btnn" id="bnl" disabled>Comenzar el cuestionario</button></div></div></div>`;
+    const chk=()=>{document.getElementById('bnl').disabled=!(c1&&c2);};
+    document.getElementById('cr1').onclick=()=>{c1=!c1;document.getElementById('cb1').classList.toggle('on',c1);chk();};
+    document.getElementById('cr2').onclick=()=>{c2=!c2;document.getElementById('cb2').classList.toggle('on',c2);chk();};
+    document.getElementById('blb').onclick=()=>{S.phase='welcome';render();};
+    document.getElementById('bnl').onclick=()=>{S.phase='quiz';S.t0=Date.now();render();};
+  }
+
+  else if (phase==='quiz') {
+    const q=Q[qi],total=Q.length,pct=Math.round(((qi+1)/total)*88)+9,a=ans[q.id],ready=isOk(q,a),last=qi===total-1;
+    setPbar(pct);
+    const sc=SC[q.sn]||'s1',sd=SD[q.sn]||'◈';
+    const cntB=q.type==='multi'&&Array.isArray(a)?`<span class="badge">${a.length}/${q.max}</span>`:'';
+    const phB=q.type==='phrases'?`<span class="badge">${fc(q,a)}/${q.minFill} mín.</span>`:'';
+    let opH='';
+    if (q.type==='single'||q.type==='multi') {
+      const big=q.opts.length>7;
+      opH=`<div class="${big?'optsm':'opts'}">`;
+      q.opts.forEach(o=>{
+        const sel=q.type==='single'?a===o.id:(Array.isArray(a)&&a.includes(o.id));
+        const ind=q.type==='single'?`<div class="om"><div class="omd"></div></div>`:`<div class="osq">${sel?'✓':''}</div>`;
+        opH+=`<button class="opt${sel?' sel':''}" data-o="${o.id}">${ind}<span>${o.l}</span></button>`;
+      });
+      opH+=`</div>`;
+    } else if (q.type==='phrases') {
+      opH=`<div class="phrases-wrap">`;
+      q.phrases.forEach(p=>{
+        const val=(a&&a[p.id])||'';
+        opH+=`<div class="phrase-row"><span class="phrase-label">${p.label}</span><input class="phrase-input${val.trim().length>1?' filled':''}" data-pid="${p.id}" type="text" placeholder="${p.ph}" value="${val.replace(/"/g,'&quot;')}"></div>`;
+      });
+      opH+=`</div>`;
+    } else {
+      opH=`<textarea id="ta" rows="${q.lg?6:3}" placeholder="${q.ph||''}">${a||''}</textarea><div style="margin-bottom:20px"></div>`;
+    }
+    root.innerHTML=`<div class="screen"><div class="card fadein${dir==='bk'?' bk':''}" id="qc"><div class="sbadge ${sc}">${sd} ${q.sec}</div><p class="qnum">${qi+1} / ${total}</p><p class="qtxt">${q.txt}${cntB}${phB}</p>${q.hint?`<p class="qhint">${q.hint}</p>`:''}<div class="eline"></div>${opH}<div class="navrow">${qi>0?`<button class="btnb" id="bb">← Atrás</button>`:''}<button class="btnn" id="bn" ${ready?'':'disabled'}>${last?'Enviar respuestas ✓':'Continuar →'}</button></div></div></div>`;
+    if (q.type==='single'||q.type==='multi') {
+      document.querySelectorAll('.opt').forEach(el=>{
+        el.onclick=()=>{
+          const oid=el.dataset.o;
+          if(q.type==='single'){S.ans[q.id]=oid;}
+          else{let c=Array.isArray(S.ans[q.id])?[...S.ans[q.id]]:[];if(c.includes(oid)){c=c.filter(x=>x!==oid);}else if(c.length<q.max){c.push(oid);}S.ans[q.id]=c;}
+          render();
+        };
+      });
+    } else if (q.type==='phrases') {
+      document.querySelectorAll('.phrase-input').forEach(inp=>{
+        inp.addEventListener('input',e=>{
+          const pid=e.target.dataset.pid;
+          if(!S.ans[q.id])S.ans[q.id]={};
+          S.ans[q.id][pid]=e.target.value;
+          e.target.classList.toggle('filled',e.target.value.trim().length>1);
+          const btn=document.getElementById('bn');
+          if(btn)btn.disabled=!isOk(q,S.ans[q.id]);
+        });
+      });
+    } else {
+      const ta=document.getElementById('ta');
+      if(ta){ta.addEventListener('input',e=>{S.ans[q.id]=e.target.value;const b=document.getElementById('bn');if(b)b.disabled=!isOk(q,S.ans[q.id]);});}
+    }
+    document.getElementById('bn').onclick=()=>{
+      if(!isOk(q,S.ans[q.id]))return;
+      if(last){S.phase='sending';render();doSave();}
+      else{S.dir='fwd';S.qi++;render();}
+    };
+    const bb=document.getElementById('bb');
+    if(bb)bb.onclick=()=>{S.dir='bk';if(qi===0){S.phase='legal';}else{S.qi--;}render();};
+  }
+
+  else if (phase==='sending') {
+    setPbar(97);
+    root.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:20px;padding:32px"><div class="spin"></div><p style="color:rgba(255,255,255,.35);font-size:15px;font-family:'DM Mono',monospace;letter-spacing:.05em">Guardando en Drive...</p></div>`;
+  }
+
+  else if (phase==='done') {
+    setPbar(100);
+    const fn=S.info.name?S.info.name.split(' ')[0]:'';
+    root.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px"><div style="max-width:460px;width:100%;text-align:center"><div class="dico">✦</div><p class="dtitle">Gracias${fn?', '+fn:''}.</p><p class="dbody">Pensar en tu futuro con honestidad no es fácil, y lo has hecho bien.<br><br>Vamos a revisar todo lo que nos has contado con calma. En unos días te escribimos al correo que nos has dejado — el siguiente paso incluirá una gestión de pago que deberá realizarse con un adulto.<br><br>Hasta pronto.</p><p class="ddisc">Los informes elaborados a partir de este cuestionario tienen carácter exclusivamente orientativo. Son preparados por profesionales con asistencia de IA y no constituyen diagnóstico de ningún tipo.</p></div></div>`;
+  }
+
+  else if (phase==='error') {
+    setPbar(0);
+    root.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;text-align:center"><p style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#f87171;margin-bottom:10px">Algo no ha ido bien.</p><p style="color:rgba(255,255,255,.35);font-size:14px;margin-bottom:28px;line-height:1.6">Tus respuestas no se han perdido.<br>Pulsa el botón para intentarlo de nuevo.</p><button class="btnn" style="max-width:220px;margin:0 auto" id="btn-retry">Reintentar</button></div>`;
+    document.getElementById('btn-retry').onclick=()=>{S.phase='sending';render();doSave();};
+  }
+}
+
+async function doSave() {
+  try { await sendToScript(S.info,S.ans); S.phase='done'; }
+  catch(e) { console.error(e); S.phase='error'; }
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
